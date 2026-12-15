@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "meta-client-token"
+description = "Populated Meta client token in source or build configuration"
+regex = '''(?i)\b(?:CLIENT_TOKEN|META_CLIENT_TOKEN)\b\s*[:=]\s*["']?([a-z0-9][a-z0-9_-]{19,})'''
+secretGroup = 1

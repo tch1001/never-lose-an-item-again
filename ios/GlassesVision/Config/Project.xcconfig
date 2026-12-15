@@ -1,0 +1,8 @@
+PRODUCT_BUNDLE_IDENTIFIER = com.example.glassesvision
+DEVELOPMENT_TEAM =
+META_APP_ID = 0
+CLIENT_TOKEN =
+CATALOG_SERVER_URL =
+VIDEO_SERVER_URL =
+
+#include? "Local.xcconfig"

@@ -1,0 +1,41 @@
+[project]
+name = "never-lose-an-item-again"
+version = "0.1.0"
+description = "Camera frame ingestion and GPU workspace for household item memory"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "torch==2.12.1",
+  "torchvision==0.27.1",
+  "Pillow>=11,<14",
+  "websockets==17.3",
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.34,<1",
+  "python-multipart>=0.0.20,<1",
+  "transformers>=4.57.1,<5",
+  "accelerate>=1,<2",
+  "sentencepiece>=0.2,<1",
+  "av>=17,<20",
+  "scipy>=1.15,<2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "httpx>=0.28,<1"]
+
+[project.scripts]
+item-memory = "item_memory.cli:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }

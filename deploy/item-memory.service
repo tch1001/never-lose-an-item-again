@@ -1,0 +1,17 @@
+[Unit]
+Description=Household item catalog and local vision worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/never-lose-an-item-again
+ExecStart=%h/never-lose-an-item-again/.venv/bin/item-memory serve --host 127.0.0.1 --port 8765 --data-root %h/never-lose-an-item-again/data
+Environment=PYTHONUNBUFFERED=1
+Environment=OMP_NUM_THREADS=4
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target
